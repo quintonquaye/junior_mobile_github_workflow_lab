@@ -177,7 +177,7 @@ void main() {
           isPublished: true,
           description: "can do some cool photography things");
 
-      final PHOTO101 = Course(
+      final capitalPhoto101 = Course(
           id: "PHOTO-101",
           title: "Photo Basics",
           isPublished: true,
@@ -187,7 +187,7 @@ void main() {
       final courseRepository = CourseRepository(courseApi);
 
       ///Act: create PHOTO-101 course
-      final future = courseRepository.createCourse(PHOTO101);
+      final future = courseRepository.createCourse(capitalPhoto101);
 
       ///Assumption: My assumption is that the course creation will fail, becuase the course.id will appear the same
       ///after validation with case-insensitivity
@@ -202,7 +202,7 @@ void main() {
           isPublished: true,
           description: "can do some cool photography things");
 
-      final PHOTO101 = Course(
+      final capitalPhoto101 = Course(
           id: " PHOTO-101 ",
           title: "Photo Basics",
           isPublished: true,
@@ -218,7 +218,7 @@ void main() {
       final courseRepository = CourseRepository(courseApi);
 
       ///Act: attempt to add PHOTO-101, this should fail with a throw is ArgumentError
-      final future = courseRepository.createCourse(PHOTO101);
+      final future = courseRepository.createCourse(capitalPhoto101);
       await expectLater(future, throwsA(isArgumentError));
 
       ///Act: attempt to add photo-102
@@ -237,7 +237,7 @@ void main() {
           isPublished: true,
           description: "can do some cool photography things");
 
-      final PHOTO101 = Course(
+      final capitalPhoto101 = Course(
           id: "PHOTO-101",
           title: "Photo Basics",
           isPublished: true,
@@ -260,7 +260,7 @@ void main() {
 
       ///Act: Call createCourse()
       ///Assumption this should also fail because, it is a duplicate and validation uses case insensitivity.
-      final newFuture = courseRepository.createCourse(PHOTO101);
+      final newFuture = courseRepository.createCourse(capitalPhoto101);
       await expectLater(newFuture, throwsA(isArgumentError));
 
       final newCourses = await courseRepository.getPublishedCourses();
@@ -276,13 +276,13 @@ void main() {
           isPublished: true,
           description: "can do some cool photography things");
 
-      final PHOTO101 = Course(
+      final capitalPhoto101 = Course(
           id: "PHOTO-101",
           title: "Photo Basics",
           isPublished: true,
           description: "can do some cool photography things");
 
-      final courseApi = CourseApi(initialCourses: [PHOTO101]);
+      final courseApi = CourseApi(initialCourses: [capitalPhoto101]);
       final courseRepository = CourseRepository(courseApi);
 
       ///Act: create PHOTO-101 course
