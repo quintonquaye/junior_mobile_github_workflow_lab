@@ -27,10 +27,10 @@ class CourseRepository {
 
     //Duplicate sensitivity case
     final existing = await _api.fetchCourses();
-   
+
     //make the input the same case when searching
     final caseInsensitiveID = normalizedId.toLowerCase();
-    
+
     //search the list with case-insensitive input for both ends
     if (existing.any((item) => item.id.toLowerCase() == caseInsensitiveID)) {
       throw ArgumentError('A course with this ID already exists.');
