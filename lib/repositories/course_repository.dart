@@ -49,6 +49,9 @@ class CourseRepository {
   Future<List<Course>> searchPublishedCourses(String query) async {
     final courses = await getPublishedCourses();
     final normalizedQuery = query.toLowerCase();
+
+    // *missing space-trim validation*
+    
     return courses
         .where((course) => course.title.toLowerCase().contains(normalizedQuery))
         .toList();
